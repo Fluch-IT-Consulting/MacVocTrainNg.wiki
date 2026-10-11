@@ -11,9 +11,9 @@ Anbinden von fsrs-rs, und wo der Port abweicht (doppelte Genauigkeit, eigener
 Zufallsgenerator, Lerntage), steht in
 [ADR 0002](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/docs/adr/0002-optimierer-als-swift-port.md).
 
-Code: `FSRSOptimizer`, `FSRSGradient`, `InitialStability` und `TrainingItem` in
-`Packages/VocabCore/Sources/VocabCore/Optimization/`; die Oberfläche in
-`MacVocTrainNg/Views/ParametersSection.swift`.
+Code: [`FSRSOptimizer`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Optimization/FSRSOptimizer.swift), [`FSRSGradient`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Optimization/FSRSGradient.swift), [`InitialStability`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Optimization/InitialStability.swift) und [`TrainingItem`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Optimization/TrainingItem.swift) in
+[`Packages/VocabCore/Sources/VocabCore/Optimization/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Packages/VocabCore/Sources/VocabCore/Optimization); die Oberfläche in
+[`MacVocTrainNg/Views/ParametersSection.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/ParametersSection.swift).
 
 ## Berechnen und übernehmen
 
@@ -149,4 +149,4 @@ sind, entscheidet der Log-Loss.
 
 Ein Test vergleicht den Port mit fsrs-rs: die Bewertung und das Training mit einem
 einzigen Batch auf wenige Stellen genau, das Training mit Batches zu 512 über die Güte der
-Vorhersage. `Tools/fsrs-reference` erzeugt die Vergleichswerte.
+Vorhersage. [`Tools/fsrs-reference`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Tools/fsrs-reference) erzeugt die Vergleichswerte.

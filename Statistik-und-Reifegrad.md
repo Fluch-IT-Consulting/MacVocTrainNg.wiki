@@ -3,11 +3,11 @@ Reifegrad und die kommenden Abfragen der nächsten 30 Tage. Man öffnet sie übe
 Umschalter „Karten | Statistik“ in der Symbolleiste oder mit ⌘2 im Menü „Lernen“; ⌘1 führt
 zurück zur Kartenliste. Die iPhone-App hat keine Statistik.
 
-Code: `DeckStatistics`, `StabilityBins`, `MaturityCategory` und `DailySnapshot` in
-`Packages/VocabCore/Sources/VocabCore/Statistics/`; die Ansicht in
-`MacVocTrainNg/Views/StatisticsView.swift` und
-`MacVocTrainNg/ViewModels/StatisticsFigures.swift`, Namen und Farben in
-`Shared/Support/Presentation.swift`.
+Code: [`DeckStatistics`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Statistics/DeckStatistics.swift), [`StabilityBins`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Statistics/StabilityBins.swift), [`MaturityCategory`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Statistics/StabilityBins.swift) und [`DailySnapshot`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Statistics/StabilityBins.swift) in
+[`Packages/VocabCore/Sources/VocabCore/Statistics/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Packages/VocabCore/Sources/VocabCore/Statistics); die Ansicht in
+[`MacVocTrainNg/Views/StatisticsView.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/StatisticsView.swift) und
+[`MacVocTrainNg/ViewModels/StatisticsFigures.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/ViewModels/StatisticsFigures.swift), Namen und Farben in
+[`Shared/Support/Presentation.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Support/Presentation.swift).
 
 ## Reifegrad
 

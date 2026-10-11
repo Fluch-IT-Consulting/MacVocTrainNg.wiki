@@ -38,6 +38,6 @@ Abfragen über iCloud Drive zusammen.
 
 ## Wo der Code liegt
 
-Alles Fachliche steckt im Swift Package `Packages/VocabCore`, ohne UI und ohne
+Alles Fachliche steckt im Swift Package [`Packages/VocabCore`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Packages/VocabCore), ohne UI und ohne
 Plattformabhängigkeit. Die Seiten unter *Algorithmen* nennen jeweils die Typen, in denen
 das Beschriebene umgesetzt ist; die Doku-Kommentare dort gehen weiter ins Detail.

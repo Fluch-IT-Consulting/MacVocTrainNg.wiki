@@ -2,8 +2,8 @@ Auf dem Mac lernt man mit getippter Eingabe: Die App zeigt die Frage, man tippt 
 Antwort, und die App prüft sie und schlägt eine Bewertung vor. Die Sitzung übernimmt
 dabei das ganze Fenster des Stapels. Alles geht mit der Tastatur.
 
-Code: `SessionView` und `SessionSummaryView` in `MacVocTrainNg/Views/Session/`,
-`SessionViewModel` in `MacVocTrainNg/ViewModels/`.
+Code: [`SessionView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/Session/SessionView.swift) und [`SessionSummaryView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/Session/SessionSummaryView.swift) in [`MacVocTrainNg/Views/Session/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg/Views/Session),
+[`SessionViewModel`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/ViewModels/SessionViewModel.swift) in [`MacVocTrainNg/ViewModels/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg/ViewModels).
 
 ## Eine Lernsitzung starten
 

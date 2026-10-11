@@ -6,8 +6,8 @@ der Lernende aufhört. Es gibt zwei Arten:
 - **Üben**: über die Fehler einer vorigen Sitzung. Es ändert keinen Lernstand und
   schreibt nichts in den Verlauf.
 
-Code: `StudySession`, `Practice`, `Session`, `SessionQueue` und `SessionMode` in
-`Packages/VocabCore/Sources/VocabCore/Session/`.
+Code: [`StudySession`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Session/StudySession.swift), [`Practice`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Session/Practice.swift), [`Session`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Session/Session.swift), [`SessionQueue`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Session/SessionQueue.swift) und [`SessionMode`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Session/SessionMode.swift) in
+[`Packages/VocabCore/Sources/VocabCore/Session/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Packages/VocabCore/Sources/VocabCore/Session).
 
 ## Welche Karten eine Lernsitzung abfragt
 

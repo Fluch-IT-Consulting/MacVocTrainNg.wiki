@@ -4,10 +4,10 @@ Karten und Lernoptionen kommen aus der Fassung, deren Inhalt zuletzt geändert w
 die Apps zusammenführen und was man davon merkt, steht unter [Mac und iPhone über iCloud
 Drive](Mac-und-iPhone-über-iCloud-Drive).
 
-Code: `DeckChange.merging(_:into:calendar:)` in
-`Packages/VocabCore/Sources/VocabCore/Model/DeckMerge.swift`, das Nachrechnen in
-`Scheduler.replaying(_:of:)` und `Scheduler.replayingMemory(of:)`; ausgelöst von
-`VersionMerger` in `Shared/Document/`.
+Code: [`DeckChange.merging(_:into:calendar:)`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/DeckMerge.swift) in
+[`Packages/VocabCore/Sources/VocabCore/Model/DeckMerge.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/DeckMerge.swift), das Nachrechnen in
+[`Scheduler.replaying(_:of:)`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Scheduling/Scheduler.swift) und [`Scheduler.replayingMemory(of:)`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Scheduling/Scheduler.swift); ausgelöst von
+[`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift) in [`Shared/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared/Document).
 
 ## Wann
 

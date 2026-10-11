@@ -8,8 +8,8 @@ ist. Warum FSRS und nicht das Level-System von MacVocTrain 1 oder SM-2, steht in
 Diese Seite beschreibt nur das Speichermodell: wie sich der Lernstand einer Karte mit
 einer Bewertung ändert. Wann eine Karte drankommt, regelt die [Planung](Planung).
 
-Code: `FSRS` und `FSRSParameters` in
-`Packages/VocabCore/Sources/VocabCore/Scheduling/FSRS.swift`, portiert aus
+Code: [`FSRS`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Scheduling/FSRS.swift) und [`FSRSParameters`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Scheduling/FSRS.swift) in
+[`Packages/VocabCore/Sources/VocabCore/Scheduling/FSRS.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Scheduling/FSRS.swift), portiert aus
 [py-fsrs](https://github.com/open-spaced-repetition/py-fsrs) und gegen dessen
 Referenzwerte getestet.
 

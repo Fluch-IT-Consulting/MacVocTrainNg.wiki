@@ -3,8 +3,8 @@ aufgedeckter Antwort ab: Man sieht die Frage, deckt die Antwort auf und bewertet
 selbst. Karten anlegen, bearbeiten oder löschen kann sie nicht, auch keine Lernoptionen
 ändern; das bleibt dem Mac.
 
-Code: `VocTrain/`, darin `DeckView`, `StudyView`, `StudyModel` und
-`StudySummaryView`. Den Stapel liest dasselbe `VocabularyDocument` wie auf dem Mac.
+Code: [`VocTrain/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/VocTrain), darin [`DeckView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Views/DeckView.swift), [`StudyView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Session/StudyView.swift), [`StudyModel`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Session/StudyModel.swift) und
+[`StudySummaryView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Session/StudySummaryView.swift). Den Stapel liest dasselbe [`VocabularyDocument`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VocabularyDocument.swift) wie auf dem Mac.
 
 ## Einen Stapel öffnen
 
@@ -77,4 +77,4 @@ der Übersicht „Die Lernsitzung wurde beendet“. Ließ sich eine Fassung nich
 zusammenführen, steht das dort ebenfalls. „Ausblenden“ entfernt die Meldung (siehe
 [Zusammenführen](Zusammenführen)).
 
-Code: `DocumentScreen`, `VersionMerger` in `Shared/Document/`.
+Code: [`DocumentScreen`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Views/DocumentScreen.swift), [`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift) in [`Shared/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared/Document).

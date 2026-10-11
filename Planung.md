@@ -1,9 +1,9 @@
 [FSRS-6](FSRS-6) sagt, wie stabil eine Karte nach einer Abfrage ist. Wann sie wieder
-drankommt, legt der `Scheduler` fest: Er führt die Karte durch ihre Phasen, zählt
+drankommt, legt der [`Scheduler`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Scheduling/Scheduler.swift) fest: Er führt die Karte durch ihre Phasen, zählt
 Lernschritte und rechnet die Stabilität in einen Abstand in Lerntagen um.
 
-Code: `Scheduler`, `Steps` und `StudyCalendar` in
-`Packages/VocabCore/Sources/VocabCore/Scheduling/`. Hier weicht MacVocTrain bewusst von
+Code: [`Scheduler`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Scheduling/Scheduler.swift), [`Steps`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Scheduling/Steps.swift) und [`StudyCalendar`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Scheduling/StudyCalendar.swift) in
+[`Packages/VocabCore/Sources/VocabCore/Scheduling/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Packages/VocabCore/Sources/VocabCore/Scheduling). Hier weicht MacVocTrain bewusst von
 py-fsrs ab, siehe [ADR 0001](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/docs/adr/0001-fsrs-statt-level-system.md#portiert-aus-py-fsrs).
 
 ## Phasen

@@ -4,9 +4,9 @@ am Mac tippen, unterwegs auf dem iPhone aufdecken. Eine eigene Synchronisation h
 MacVocTrain nicht; iCloud Drive trägt die Datei hinüber, und die Apps führen zusammen, was
 dabei auseinanderläuft.
 
-Code: `VersionMerger` und `FileVersionStore` in `Shared/Document/`, dazu
-`FileVersionStore+NSDocument.swift` in `MacVocTrainNg/Document/` und
-`FileVersionStore+UIDocument.swift` in `VocTrain/Document/`. Wie zwei Fassungen zu einer
+Code: [`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift) und [`FileVersionStore`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/FileVersionStore.swift) in [`Shared/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared/Document), dazu
+[`FileVersionStore+NSDocument.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Document/FileVersionStore+NSDocument.swift) in [`MacVocTrainNg/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg/Document) und
+[`FileVersionStore+UIDocument.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/FileVersionStore+UIDocument.swift) in [`VocTrain/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/VocTrain/Document). Wie zwei Fassungen zu einer
 werden, beschreibt [Zusammenführen](Zusammenführen).
 
 ## Einrichten

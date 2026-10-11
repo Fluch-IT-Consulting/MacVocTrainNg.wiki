@@ -2,9 +2,9 @@ Ein Stapel ist eine Datei mit Karten, ihren Lernoptionen und ihrem Fortschritt. 
 und bearbeitet wird er nur in der Mac-App; die iPhone-App lernt mit ihm, ändert aber
 keine Karten. Jede Änderung am Stapel lässt sich mit ⌘Z widerrufen.
 
-Code: `VocabularyDocument` in `Shared/Document/`, die Ansichten in
-`MacVocTrainNg/Views/`, `CardText`, `Deck` und `DeckChange` in
-`Packages/VocabCore/Sources/VocabCore/Model/`.
+Code: [`VocabularyDocument`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VocabularyDocument.swift) in [`Shared/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared/Document), die Ansichten in
+[`MacVocTrainNg/Views/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg/Views), [`CardText`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/CardText.swift), [`Deck`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/Deck.swift) und [`DeckChange`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/DeckChange.swift) in
+[`Packages/VocabCore/Sources/VocabCore/Model/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Packages/VocabCore/Sources/VocabCore/Model).
 
 ## Stapel anlegen
 
@@ -26,7 +26,7 @@ viele davon fällig sind.
 Das Suchfeld „Karten durchsuchen“ findet Karten nach Frage, Antwort und Hinweis. Groß-
 und Kleinschreibung und Akzente zählen dabei nicht: `dzien` findet `dzień`.
 
-Code: `CardListView`, `CardTable`, `CardSearchIndex`.
+Code: [`CardListView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/CardListView.swift), [`CardTable`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/ViewModels/CardTable.swift), [`CardSearchIndex`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Search/CardSearchIndex.swift).
 
 ## Karten anlegen
 
@@ -44,7 +44,7 @@ Antwort müssen ausgefüllt sein; Leerraum am Anfang und Ende fällt weg.
   „Bereits im Stapel“ mit dieser Karte. Groß- und Kleinschreibung zählen dabei nicht.
   Anlegen lässt sich die Karte trotzdem.
 
-Code: `AddCardForm`.
+Code: [`AddCardForm`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/AddCardForm.swift).
 
 ## Karten ansehen und bearbeiten
 
@@ -63,7 +63,7 @@ Code: `AddCardForm`.
 Ein Doppelklick auf mehrere ausgewählte Karten zeigt ihre Details statt des
 Bearbeitens.
 
-Code: `CardInspector`, `CardEditSheet`.
+Code: [`CardInspector`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/CardInspector.swift), [`CardEditSheet`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/CardEditSheet.swift).
 
 ## Lernstand zurücksetzen
 
@@ -91,8 +91,8 @@ Stapel oder weiter oben in der Datei steht, sind markiert und zunächst abgewäh
 „Karten importieren“ hängt die ausgewählten Karten an den Stapel an, als neue Karten
 ohne Lernstand und als eine Änderung, die sich mit ⌘Z widerrufen lässt.
 
-Code: `CardImport` und `ImportPreviewView` in `MacVocTrainNg/`, `CardImporter` und
-`DelimitedText` in `Packages/VocabCore/Sources/VocabCore/Exchange/`.
+Code: [`CardImport`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Support/CardImport.swift) und [`ImportPreviewView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/ImportPreviewView.swift) in [`MacVocTrainNg/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg), [`CardImporter`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Exchange/CardImporter.swift) und
+[`DelimitedText`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Exchange/DelimitedText.swift) in [`Packages/VocabCore/Sources/VocabCore/Exchange/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Packages/VocabCore/Sources/VocabCore/Exchange).
 
 ## Export
 
@@ -106,7 +106,7 @@ Ablage > Karten exportieren … schreibt alle Karten des Stapels in eine Datei:
 
 Ein Export lässt sich wieder importieren; der Lernstand kommt dabei nicht mit.
 
-Code: `CardExport`.
+Code: [`CardExport`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Support/CardExport.swift).
 
 ## Lernoptionen
 
@@ -133,8 +133,8 @@ Stapels und vergleicht sie mit den aktuellen (siehe
 [Parameter-Optimierung](Parameter-Optimierung)). „Algorithmus-Parameter zurücksetzen“
 kehrt zu den Standardgewichten zurück.
 
-Code: `DeckOptionsView`, `ParametersSection`, `LearningOptions` in
-`Packages/VocabCore/Sources/VocabCore/Model/Deck.swift`.
+Code: [`DeckOptionsView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/DeckOptionsView.swift), [`ParametersSection`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/ParametersSection.swift), [`LearningOptions`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/Deck.swift) in
+[`Packages/VocabCore/Sources/VocabCore/Model/Deck.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/Deck.swift).
 
 ## Einstellungen
 
@@ -146,7 +146,7 @@ Die Einstellungen (⌘,) gelten für alle Stapel:
 - **Beim Start die zuletzt geöffneten Stapel öffnen** (Standard an): ⌥⌘Q kehrt das beim
   Beenden einmal um.
 
-Code: `PreferencesView`, `Preferences` in `MacVocTrainNg/App/MacVocTrainApp.swift`.
+Code: [`PreferencesView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/PreferencesView.swift), [`Preferences`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/App/MacVocTrainApp.swift) in [`MacVocTrainNg/App/MacVocTrainApp.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/App/MacVocTrainApp.swift).
 
 ## Dateiformat
 
@@ -155,5 +155,5 @@ Ein Stapel ist ein Paket, ein Ordner, den der Finder als eine Datei zeigt. Darin
 mit dem Verlauf, eine Zeile je Abfrage. Einzelheiten stehen im
 [README](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/README.md#dateiformat).
 
-Code: `DeckFile` und `ReviewLogEncoder` in
-`Packages/VocabCore/Sources/VocabCore/Model/`.
+Code: [`DeckFile`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/DeckFile.swift) und [`ReviewLogEncoder`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/ReviewLogEncoder.swift) in
+[`Packages/VocabCore/Sources/VocabCore/Model/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Packages/VocabCore/Sources/VocabCore/Model).

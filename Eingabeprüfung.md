@@ -3,8 +3,8 @@ der Karte. Das Prüfergebnis schlägt eine Bewertung vor; entscheiden tut der Le
 Auf dem iPhone gibt es keine Eingabe, dort deckt der Lernende die Antwort auf und
 bewertet sich selbst.
 
-Code: `ResponseChecker`, `CheckResult`, `Alignment` und `ResponseDiff` in
-`Packages/VocabCore/Sources/VocabCore/Check/`.
+Code: [`ResponseChecker`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Check/ResponseChecker.swift), [`CheckResult`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Check/CheckResult.swift), [`Alignment`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Check/Alignment.swift) und [`ResponseDiff`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Check/ResponseDiff.swift) in
+[`Packages/VocabCore/Sources/VocabCore/Check/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Packages/VocabCore/Sources/VocabCore/Check).
 
 ## Alternativen
 
