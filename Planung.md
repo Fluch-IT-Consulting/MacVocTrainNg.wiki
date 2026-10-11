@@ -98,10 +98,40 @@ bewertet gleich, ergibt sich derselbe Abstand.
 
 ## Aufgedeckte Abfragen
 
-Auf dem iPhone deckt der Lernende die Antwort auf und bewertet sich selbst, statt sie zu
-tippen. Jede Abfrage hält im Verlauf fest, auf welche Art sie lief. Wie sich das auf die
-Planung auswirkt, ändert gerade #268; dieser Abschnitt wird nachgetragen, sobald die
-Änderung gemergt ist.
+Auf dem Mac tippt der Lernende die Antwort, auf dem iPhone deckt er sie auf und bewertet
+sich selbst. Jede Abfrage hält im Verlauf fest, auf welche Art sie lief. FSRS selbst
+kennt nur die Bewertung. Aufdecken prägt die Antwort aber weniger ein als Tippen, und
+wer die Antwort schon sieht, bewertet sich eher zu gut. Mit vollem Gewicht würden
+aufgedeckte Abfragen die Abstände zu lang machen.
+
+Deshalb gilt für eine aufgedeckte Abfrage, bei der die Karte gewusst wird (Schwer, Gut
+oder Leicht): Sie behält nur ein Drittel der Stabilität, die FSRS hinzurechnet.
+
+```
+S' = S + (S_FSRS − S) / 3
+```
+
+- **„Nochmal“ zählt voll.** Wer die Antwort nicht wusste, wusste sie nicht, egal ob
+  getippt oder aufgedeckt.
+- **Die Schwierigkeit** rechnet FSRS unverändert.
+- **Die allererste Abfrage** einer neuen Karte bekommt ihre Anfangsstabilität wie
+  getippt, denn vorher gibt es keine Stabilität, an der sich ein Gewinn messen ließe.
+- **Sinkt die Stabilität** ohnehin, gilt der Wert von FSRS.
+
+Ein Beispiel mit den Standardgewichten: Eine Karte mit 11 Tagen Stabilität wird nach 11
+Tagen mit „Gut“ abgefragt. Getippt steigt ihre Stabilität auf 46 Tage, aufgedeckt auf
+etwa 11 + (46 − 11) / 3 ≈ 23 Tage. Sie kommt also nach rund drei statt nach gut sechs
+Wochen wieder.
+
+Die Dämpfung gilt überall, wo der Verlauf zählt: beim Bewerten, beim Nachrechnen aus dem
+Verlauf (Zusammenführen, neue Parameter) und im Optimierer. Der Optimierer lernt nur aus
+getippten Abfragen, weil die Selbstbewertung nach dem Aufdecken zu optimistisch ist;
+aufgedeckte Abfragen zählen dort nur gedämpft in der Vorgeschichte.
+
+Das Drittel ist gesetzt, nicht gemessen. Weil der Verlauf die Abfrageart speichert, lässt
+es sich später an den eigenen Daten prüfen. Die Begründung und die erwogenen
+Alternativen stehen in
+[ADR 0004](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/docs/adr/0004-aufgedeckte-abfragen-gedaempft.md).
 
 ## Neue Parameter
 

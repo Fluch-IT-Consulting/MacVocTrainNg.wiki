@@ -156,7 +156,7 @@ auf etwa 9,5 Tage, nicht auf null.
 ## Die 21 Gewichte
 
 Jeder Stapel startet mit den Standardgewichten von open-spaced-repetition, die aus
-Millionen Abfragen vieler Lernender berechnet sind. Ab 400 verwertbaren Abfragen kann die
+Millionen Abfragen vieler Lernender berechnet sind. Ab 400 verwertbaren getippten Abfragen kann die
 App eigene Gewichte aus dem Verlauf des Stapels berechnen (Lernoptionen → Parameter).
 Wie das geht, beschreibt die Seite *Parameter-Optimierung* (folgt); die Begründung für
 den Swift-Port steht in [ADR 0002](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/docs/adr/0002-optimierer-als-swift-port.md).
