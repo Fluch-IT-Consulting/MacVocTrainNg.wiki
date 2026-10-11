@@ -23,6 +23,8 @@ Fällig. Ein Klick auf einen Spaltenkopf sortiert nach dieser Spalte; neue Karte
 beim Sortieren nach „Fällig“ vorn. Die Statusleiste darunter zählt die Karten und wie
 viele davon fällig sind.
 
+<p align="center"><img src="images/mac-kartenliste.png" alt="Kartenliste eines Stapels auf dem Mac"></p>
+
 Das Suchfeld „Karten durchsuchen“ findet Karten nach Frage, Antwort und Hinweis. Groß-
 und Kleinschreibung und Akzente zählen dabei nicht: `dzien` findet `dzień`.
 
@@ -62,6 +64,8 @@ Code: [`AddCardForm`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/
 
 Ein Doppelklick auf mehrere ausgewählte Karten zeigt ihre Details statt des
 Bearbeitens.
+
+<p align="center"><img src="images/mac-karte-bearbeiten.png" alt="Blatt „Karte bearbeiten“ mit dem Hinweis „Bereits im Stapel“"></p>
 
 Code: [`CardInspector`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/CardInspector.swift), [`CardEditSheet`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/CardEditSheet.swift).
 
@@ -114,6 +118,8 @@ Die Lernoptionen gelten für einen Stapel und stehen in seiner Datei. Sie öffne
 über den Knopf „Lernoptionen“ in der Symbolleiste oder Lernen > Lernoptionen …; während
 einer Sitzung nicht. Änderungen gelten erst mit „Sichern“, „Standardwerte“ stellt alle
 Werte zurück.
+
+<p align="center"><img src="images/mac-lernoptionen.png" alt="Blatt mit den Lernoptionen eines Stapels"></p>
 
 | Option | Bedeutung | Standard |
 |---|---|---|

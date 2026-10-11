@@ -35,6 +35,8 @@ Einstellungen „Automatisch weiter, wenn die Eingabe richtig ist“ aus (siehe
 Unter der Karte steht, wo sie gerade steht: „Neue Karte“, „Lernend“, „Erneut lernen“
 oder „Wiederholungsphase“ mit ihrer Stabilität.
 
+<p align="center"><img src="images/mac-lernen-frage.png" alt="Lernsitzung auf dem Mac mit Frage und halb getippter Antwort"></p>
+
 ## Bewerten
 
 Nach der Prüfung stehen die vier Bewertungen als Knöpfe da:
@@ -52,6 +54,8 @@ hängt vom Prüfergebnis ab (siehe
 [Eingabeprüfung](Eingabeprüfung#die-vier-prüfergebnisse)). Wer sich sicher ist, dass
 „fast richtig“ nur ein Vertipper war, drückt 3 statt ↩. Was die Bewertung mit der Karte
 macht, steht unter [Planung](Planung).
+
+<p align="center"><img src="images/mac-lernen-falsch.png" alt="Prüfergebnis „Falsch“ mit der Antwort und den vier Bewertungsknöpfen, „Nochmal“ vorgeschlagen"></p>
 
 ## Widerrufen
 
@@ -85,6 +89,8 @@ Sitzung: Karten, Abfragen, der Anteil „Gewusst“, Fehler und die Zeit. Darunt
 - **Weiterlernen (n fällig)**: startet eine neue Lernsitzung mit den Karten, die noch
   fällig sind, etwa wenn die Sitzung durch „Karten pro Sitzung“ begrenzt war.
 - **Fertig** oder ↩: zurück zur Kartenliste.
+
+<p align="center"><img src="images/mac-lernen-ende.png" alt="„Sitzung abgeschlossen“ mit den Zahlen der Sitzung"></p>
 
 ## Wenn sich der Stapel ändert
 
