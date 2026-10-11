@@ -26,6 +26,10 @@ Ein geöffneter Stapel zeigt:
 Darunter startet **Lernen (n)** eine Lernsitzung. Ohne fällige Karten, oder wenn sich die
 Datei nicht schreiben lässt, ist der Knopf ausgegraut.
 
+<img src="images/iphone-uebersicht.png" alt="Übersicht eines Stapels auf dem iPhone" width="260">
+
+Die Bilder zeigen die App mit englischer Systemsprache.
+
 ## Eine Karte abfragen
 
 Die Lernsitzung füllt den ganzen Bildschirm. Welche Karten sie abfragt und in welcher
@@ -35,6 +39,18 @@ Reihenfolge, ist dasselbe wie auf dem Mac (siehe [Sitzung](Sitzung)).
 2. **Antwort zeigen**, oder ein Tippen irgendwo auf die Karte, deckt die Antwort auf.
 3. Man bewertet sich selbst. Unten stehen groß „Nochmal“ und „Gut“, darüber klein
    „Schwer“ und „Leicht“.
+
+<img src="images/iphone-frage.png" alt="Karte im Hochformat mit der Frage" width="260"> <img src="images/iphone-antwort.png" alt="Karte im Hochformat mit aufgedeckter Antwort" width="260">
+
+Hält man das iPhone quer, nimmt die Karte die ganze Breite ein. Die Trennlinie steht
+dann fest etwas über der Mitte, die Frage darüber, die Antwort darunter; ein langer Text
+wird kleiner. Die Knöpfe stehen in einer Reihe darunter: „Nochmal“, „Schwer“, der
+Fortschritt, „Leicht“, „Gut“. Vor dem Aufdecken steht an der Stelle von „Gut“
+**Zeigen**.
+
+<img src="images/iphone-quer-frage.png" alt="Karte im Querformat mit der Frage" width="520">
+
+<img src="images/iphone-quer-antwort.png" alt="Karte im Querformat mit aufgedeckter Antwort" width="520">
 
 Die App schlägt keine Bewertung vor, denn es gibt keine Eingabe, die sie prüfen könnte.
 „Gut“ ist die Bewertung für eine Karte, die man wusste; „Leicht“ bringt eine lernende
@@ -49,13 +65,14 @@ Warum, steht unter [Planung](Planung#aufgedeckte-abfragen).
 
 ## Widerrufen und aufhören
 
-Oben zeigt die App, wie viele Karten der Sitzung erledigt sind.
+Oben, im Querformat in der Knopfreihe, zeigt die App, wie viele Karten der Sitzung
+erledigt sind.
 
 - **Widerrufen** nimmt die letzte Abfrage zurück, samt Position in der Sitzung. Es
   reicht nur bis zur ersten Abfrage der laufenden Sitzung.
-- **Sitzung beenden** hört sofort auf, ohne Rückfrage. Die bisherigen Abfragen bleiben,
-  nicht abgeschlossene Karten bleiben fällig. Ein Abschließen der angefangenen Karten
-  wie auf dem Mac gibt es nicht.
+- Der Pfeil oben links (**Sitzung beenden**) hört sofort auf, ohne Rückfrage. Die
+  bisherigen Abfragen bleiben, nicht abgeschlossene Karten bleiben fällig. Ein
+  Abschließen der angefangenen Karten wie auf dem Mac gibt es nicht.
 
 ## Am Ende der Sitzung
 
