@@ -1,0 +1,94 @@
+Auf dem Mac lernt man mit getippter Eingabe: Die App zeigt die Frage, man tippt die
+Antwort, und die App prüft sie und schlägt eine Bewertung vor. Die Sitzung übernimmt
+dabei das ganze Fenster des Stapels. Alles geht mit der Tastatur.
+
+Code: `SessionView` und `SessionSummaryView` in `MacVocTrainNg/Views/Session/`,
+`SessionViewModel` in `MacVocTrainNg/ViewModels/`.
+
+## Eine Lernsitzung starten
+
+- **Knopf „Lernen“** in der Symbolleiste; er zeigt, wie viele Karten fällig sind, etwa
+  „Lernen (12)“.
+- **Lernen > Sitzung starten** oder **⌘L**.
+
+Ohne fällige Karten ist beides ausgegraut. Welche Karten die Sitzung abfragt und in
+welcher Reihenfolge, steht unter [Sitzung](Sitzung). Während einer Sitzung sind ⌘1, ⌘2,
+die Lernoptionen und der Import von Karten gesperrt.
+
+## Eine Karte abfragen
+
+1. Die App zeigt die Frage, darunter den Hinweis, falls die Karte einen hat.
+2. Man tippt die Antwort ins Feld „Eingabe“ und drückt ↩. Eine leere Eingabe zählt als
+   „weiß ich nicht“.
+3. Die App prüft die Eingabe (siehe [Eingabeprüfung](Eingabeprüfung)) und zeigt das
+   Prüfergebnis: Richtig, Unvollständig, „Fast – achte auf die Schreibweise“, Falsch
+   oder „Keine Eingabe“.
+4. Außer bei „Richtig“ steht die Antwort der Karte darunter. Bei „fast richtig“ sind die
+   Stellen markiert, an denen die Eingabe abweicht.
+5. Man bewertet die Abfrage, und die nächste Karte kommt.
+
+Ist die Eingabe richtig, bekommt die Karte sofort „Gut“, und die nächste kommt ohne
+Zwischenschritt. Wer auch dann selbst bewerten will, etwa mit „Leicht“, schaltet in den
+Einstellungen „Automatisch weiter, wenn die Eingabe richtig ist“ aus (siehe
+[Stapel und Karten](Stapel-und-Karten#einstellungen)).
+
+Unter der Karte steht, wo sie gerade steht: „Neue Karte“, „Lernend“, „Erneut lernen“
+oder „Wiederholungsphase“ mit ihrer Stabilität.
+
+## Bewerten
+
+Nach der Prüfung stehen die vier Bewertungen als Knöpfe da:
+
+| Taste | Bewertung |
+|---|---|
+| 1 | Nochmal |
+| 2 | Schwer |
+| 3 | Gut |
+| 4 | Leicht |
+| ↩ | die vorgeschlagene Bewertung |
+
+Die vorgeschlagene Bewertung ist umrandet und trägt den Zusatz „oder ↩“. Welche das ist,
+hängt vom Prüfergebnis ab (siehe
+[Eingabeprüfung](Eingabeprüfung#die-vier-prüfergebnisse)). Wer sich sicher ist, dass
+„fast richtig“ nur ein Vertipper war, drückt 3 statt ↩. Was die Bewertung mit der Karte
+macht, steht unter [Planung](Planung).
+
+## Widerrufen
+
+Unter der Karte steht die vorige Abfrage: Frage, Antwort und Bewertung. **⌘Z** nimmt sie
+zurück, samt Position in der Sitzung; die Karte kommt dann noch einmal. Mehrmals ⌘Z geht
+weiter zurück. Bewertet man gleich, ergibt sich derselbe Abstand (siehe
+[Planung](Planung#streuung)).
+
+## Aufhören
+
+Oben im Fenster zeigt ein Balken, wie viele Karten erledigt sind, daneben die Zahl der
+Fehler. „Sitzung beenden“ oder **Esc** fragt, wie es weitergeht:
+
+- **Angefangene Karten abschließen**: Die Sitzung nimmt keine neuen Karten mehr dazu und
+  fragt nur die schon gezeigten weiter ab, bis sie in der Wiederholungsphase sind. Den
+  Knopf gibt es nur, wenn schon Karten angefangen sind.
+- **Jetzt beenden**: Die Sitzung hört sofort auf. Die bisherigen Abfragen bleiben,
+  nicht abgeschlossene Karten bleiben fällig.
+- **Weiter**: zurück zur Sitzung.
+
+Mehr dazu unter [Sitzung](Sitzung#aufhören).
+
+## Am Ende der Sitzung
+
+Sind alle Karten erledigt, zeigt die App „Sitzung abgeschlossen“ mit den Zahlen der
+Sitzung: Karten, Abfragen, der Anteil „Gewusst“, Fehler und die Zeit. Darunter:
+
+- **Fehler üben (n)**: fragt die Fehler der Sitzung noch einmal ab, ohne den Lernstand
+  zu ändern (siehe [Sitzung](Sitzung#fehler-und-üben)). Oben steht dann „Üben“, am Ende
+  „Übung abgeschlossen“. Auch beim Üben nimmt ⌘Z die letzte Abfrage zurück.
+- **Weiterlernen (n fällig)**: startet eine neue Lernsitzung mit den Karten, die noch
+  fällig sind, etwa wenn die Sitzung durch „Karten pro Sitzung“ begrenzt war.
+- **Fertig** oder ↩: zurück zur Kartenliste.
+
+## Wenn sich der Stapel ändert
+
+Ändert ein anderes Gerät die Datei, liest der Mac den Stapel neu, und eine laufende
+Sitzung endet. Abfragen der Sitzung, die der neuen Datei fehlen, führt die App
+zusammen und meldet dann „Die Lernsitzung wurde beendet“ (siehe
+[Mac und iPhone über iCloud Drive](Mac-und-iPhone-über-iCloud-Drive)).

@@ -11,11 +11,14 @@ Abfragen über iCloud Drive zusammen.
 
 ## Anwendung
 
-- Stapel und Karten *(folgt)*
-- Lernen auf dem Mac *(folgt)*
-- Lernen auf dem iPhone *(folgt)*
-- Statistik und Reifegrad *(folgt)*
-- Mac und iPhone über iCloud Drive *(folgt)*
+- [Stapel und Karten](Stapel-und-Karten): anlegen, bearbeiten, importieren und
+  exportieren, Lernoptionen und Einstellungen
+- [Lernen auf dem Mac](Lernen-auf-dem-Mac): mit getippter Eingabe
+- [Lernen auf dem iPhone](Lernen-auf-dem-iPhone): mit aufgedeckter Antwort
+- [Statistik und Reifegrad](Statistik-und-Reifegrad): Kennzahlen, Fortschritt und
+  kommende Abfragen
+- [Mac und iPhone über iCloud Drive](Mac-und-iPhone-über-iCloud-Drive): einrichten, und
+  was bei Änderungen auf dem anderen Gerät passiert
 
 ## Algorithmen
 
@@ -26,13 +29,12 @@ Abfragen über iCloud Drive zusammen.
   Bewertung
 - [Sitzung](Sitzung): welche Karten eine Lernsitzung abfragt, in welcher Reihenfolge,
   und das Üben der Fehler
-- Parameter-Optimierung *(folgt)*
-- Zusammenführen von Fassungen *(folgt)*
-- Import aus MacVocTrain 1 *(folgt)*
+- [Parameter-Optimierung](Parameter-Optimierung): eigene FSRS-Gewichte aus dem Verlauf
+- [Zusammenführen](Zusammenführen): wie aus zwei Fassungen eines Stapels eine wird
 
 ## Entwicklung
 
-- Architektur *(folgt)*
+- [Architektur](Architektur): Schichten, Dokument, Dateiformat, Tests und CI
 
 ## Wo der Code liegt
 

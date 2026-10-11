@@ -1,0 +1,159 @@
+Ein Stapel ist eine Datei mit Karten, ihren Lernoptionen und ihrem Fortschritt. Angelegt
+und bearbeitet wird er nur in der Mac-App; die iPhone-App lernt mit ihm, ändert aber
+keine Karten. Jede Änderung am Stapel lässt sich mit ⌘Z widerrufen.
+
+Code: `VocabularyDocument` in `Shared/Document/`, die Ansichten in
+`MacVocTrainNg/Views/`, `CardText`, `Deck` und `DeckChange` in
+`Packages/VocabCore/Sources/VocabCore/Model/`.
+
+## Stapel anlegen
+
+Ablage > Neu legt einen leeren Stapel an. Sein Name ist der Dateiname, den er beim
+ersten Sichern bekommt. Die Datei hat die Endung `.voctrain`; legt man sie in iCloud
+Drive, kann auch das iPhone mit ihr lernen (siehe
+[Lernen auf dem iPhone](Lernen-auf-dem-iPhone)).
+
+## Die Kartenliste
+
+Das Fenster zeigt entweder die Karten oder die Statistik. Umschalten lässt sich in der
+Symbolleiste oder im Menü Lernen mit ⌘1 (Karten) und ⌘2 (Statistik).
+
+Die Kartenliste ist eine Tabelle mit den Spalten Frage, Antwort, Hinweis, Reifegrad und
+Fällig. Ein Klick auf einen Spaltenkopf sortiert nach dieser Spalte; neue Karten stehen
+beim Sortieren nach „Fällig“ vorn. Die Statusleiste darunter zählt die Karten und wie
+viele davon fällig sind.
+
+Das Suchfeld „Karten durchsuchen“ findet Karten nach Frage, Antwort und Hinweis. Groß-
+und Kleinschreibung und Akzente zählen dabei nicht: `dzien` findet `dzień`.
+
+Code: `CardListView`, `CardTable`, `CardSearchIndex`.
+
+## Karten anlegen
+
+Über der Liste stehen drei Felder: Frage, Antwort und Hinweis (optional). Frage und
+Antwort müssen ausgefüllt sein; Leerraum am Anfang und Ende fällt weg.
+
+- **↩** springt ins nächste leere Pflichtfeld oder legt die Karte an, sobald Frage und
+  Antwort da sind. Danach sind die Felder leer und der Cursor steht wieder in der Frage.
+- **Alternativen** stehen in der Antwort, durch `/` getrennt, etwa `Haus / Gebäude`. Wie
+  die App sie beim Lernen prüft, steht unter
+  [Eingabeprüfung](Eingabeprüfung#alternativen).
+- **Der Hinweis** erscheint beim Lernen unter der Frage, etwa für eine Wortart oder
+  einen Zusammenhang.
+- **Doppelte Fragen**: Gibt es schon eine Karte mit derselben Frage, zeigt die App
+  „Bereits im Stapel“ mit dieser Karte. Groß- und Kleinschreibung zählen dabei nicht.
+  Anlegen lässt sich die Karte trotzdem.
+
+Code: `AddCardForm`.
+
+## Karten ansehen und bearbeiten
+
+- **Details**: Der Knopf „Details“ in der Symbolleiste blendet rechts die Details der
+  ausgewählten Karte ein: Frage, Antwort und Hinweis, den Lernstand (Reifegrad, Phase,
+  Fällig, Stabilität, Schwierigkeit, Abrufwahrscheinlichkeit, Abfragen, Vergessen,
+  Letzte Abfrage) und die letzten 50 Einträge des Verlaufs. Bei mehreren ausgewählten
+  Karten bietet die Spalte nur „Lernstand zurücksetzen“ und „Löschen“.
+- **Bearbeiten**: „Bearbeiten …“ im Kontextmenü, in den Details oder ein Doppelklick auf
+  eine Karte öffnet „Karte bearbeiten“. Der Stapel ändert sich erst mit „Sichern“;
+  „Abbrechen“ verwirft die Änderung. ⌘Z im Fenster nimmt dort nur das Tippen zurück.
+  Der Lernstand der Karte bleibt beim Bearbeiten erhalten.
+- **Löschen**: „Löschen“ im Kontextmenü, in den Details oder die Rückschritttaste
+  löscht die ausgewählten Karten, ohne Rückfrage. ⌘Z holt sie zurück.
+
+Ein Doppelklick auf mehrere ausgewählte Karten zeigt ihre Details statt des
+Bearbeitens.
+
+Code: `CardInspector`, `CardEditSheet`.
+
+## Lernstand zurücksetzen
+
+„Lernstand zurücksetzen“ (Kontextmenü oder Details) macht die ausgewählten Karten wieder
+zu neuen Karten: Frage, Antwort und Hinweis bleiben, Lernstand und Verlauf fallen weg.
+Die Karten kommen in der nächsten Lernsitzung als neue Karten dran.
+
+## Import aus CSV und TSV
+
+Ablage > Karten importieren … liest Karten aus einer Textdatei mit einer Karte je Zeile:
+
+- **Spalten**: Frage, Antwort und optional Hinweis, in dieser Reihenfolge. Weitere
+  Spalten, etwa der Lernstand eines Exports, werden übergangen. Zeilen ohne Frage oder
+  Antwort fallen weg; die Vorschau sagt, wie viele.
+- **Trennzeichen**: Tabulator, Semikolon oder Komma. Die App erkennt es an den ersten
+  Zeilen: Sie nimmt das Zeichen, unter dem die meisten Zeilen gleich viele Felder haben.
+  Felder dürfen in Anführungszeichen stehen (RFC 4180).
+- **Zeichensatz**: UTF-16 mit Byte-Order-Mark, sonst UTF-8, sonst Windows-1252, wie
+  Excel unter Windows es schreibt.
+- **Kopfzeile**: Beginnt die erste Zeile mit den Spaltentiteln eines Exports, „Frage“
+  und „Antwort“, ist sie keine Karte. Die App erkennt die Titel in jeder ihrer Sprachen.
+
+Vor dem Import zeigt eine Vorschau alle Karten der Datei. Karten, deren Frage schon im
+Stapel oder weiter oben in der Datei steht, sind markiert und zunächst abgewählt.
+„Karten importieren“ hängt die ausgewählten Karten an den Stapel an, als neue Karten
+ohne Lernstand und als eine Änderung, die sich mit ⌘Z widerrufen lässt.
+
+Code: `CardImport` und `ImportPreviewView` in `MacVocTrainNg/`, `CardImporter` und
+`DelimitedText` in `Packages/VocabCore/Sources/VocabCore/Exchange/`.
+
+## Export
+
+Ablage > Karten exportieren … schreibt alle Karten des Stapels in eine Datei:
+
+- **Format**: CSV (durch Kommas getrennt) oder TSV (durch Tabulatoren getrennt), in
+  UTF-8 mit Byte-Order-Mark, damit Excel den Zeichensatz erkennt.
+- **Spalten**: eine Kopfzeile, dann Frage, Antwort und Hinweis je Karte.
+- **Mit Lernstand**: drei weitere Spalten, der Reifegrad, der Lerntag, an dem die Karte
+  fällig ist (als Datum `JJJJ-MM-TT`, leer bei neuen Karten), und die Zahl der Abfragen.
+
+Ein Export lässt sich wieder importieren; der Lernstand kommt dabei nicht mit.
+
+Code: `CardExport`.
+
+## Lernoptionen
+
+Die Lernoptionen gelten für einen Stapel und stehen in seiner Datei. Sie öffnen sich
+über den Knopf „Lernoptionen“ in der Symbolleiste oder Lernen > Lernoptionen …; während
+einer Sitzung nicht. Änderungen gelten erst mit „Sichern“, „Standardwerte“ stellt alle
+Werte zurück.
+
+| Option | Bedeutung | Standard |
+|---|---|---|
+| Angestrebte Abrufquote | Bei welcher Abrufwahrscheinlichkeit eine Karte in der Wiederholungsphase wieder drankommt, 70 % bis 97 % (siehe [Planung](Planung#vom-lernstand-zum-abstand)) | 90 % |
+| Karten pro Sitzung | Höchstzahl der Karten einer Lernsitzung, 1 bis 9 999 oder unbegrenzt (siehe [Sitzung](Sitzung#welche-karten-eine-lernsitzung-abfragt)) | 100 |
+| Neue Karten pro Sitzung | Höchstzahl der neuen Karten darin | unbegrenzt |
+| Lernschritte pro Karte | Wie oft eine lernende Karte „Gut“ braucht, 1 bis 5 (siehe [Planung](Planung#lernschritte)) | 2 |
+| Groß-/Kleinschreibung beachten | Ob die Eingabeprüfung Groß- und Kleinschreibung unterscheidet (siehe [Eingabeprüfung](Eingabeprüfung#was-vor-dem-vergleich-angeglichen-wird)) | an |
+| Abstände streuen | Verschiebt Abstände ein wenig, damit zusammen gelernte Karten nicht immer zusammen wiederkommen (siehe [Planung](Planung#streuung)) | an |
+| Längster Abstand | Obergrenze für Abstände, 30 bis 36 500 Tage | 36 500 Tage |
+
+Wer bei einer Höchstzahl „Unbegrenzt“ abwählt, beginnt bei 100 Karten pro Sitzung und
+20 neuen Karten pro Sitzung.
+
+Unter „Algorithmus-Parameter“ berechnet die App eigene FSRS-Gewichte aus dem Verlauf des
+Stapels und vergleicht sie mit den aktuellen (siehe
+[Parameter-Optimierung](Parameter-Optimierung)). „Algorithmus-Parameter zurücksetzen“
+kehrt zu den Standardgewichten zurück.
+
+Code: `DeckOptionsView`, `ParametersSection`, `LearningOptions` in
+`Packages/VocabCore/Sources/VocabCore/Model/Deck.swift`.
+
+## Einstellungen
+
+Die Einstellungen (⌘,) gelten für alle Stapel:
+
+- **Automatisch weiter, wenn die Eingabe richtig ist** (Standard an): Eine richtige
+  Eingabe bekommt „Gut“, und die nächste Karte kommt sofort. Aus, bewertet man jede
+  Abfrage selbst, etwa als „Leicht“ (siehe [Lernen auf dem Mac](Lernen-auf-dem-Mac)).
+- **Beim Start die zuletzt geöffneten Stapel öffnen** (Standard an): ⌥⌘Q kehrt das beim
+  Beenden einmal um.
+
+Code: `PreferencesView`, `Preferences` in `MacVocTrainNg/App/MacVocTrainApp.swift`.
+
+## Dateiformat
+
+Ein Stapel ist ein Paket, ein Ordner, den der Finder als eine Datei zeigt. Darin liegen
+`deck.json` mit Lernoptionen, Karten samt Lernstand und Fortschritt und `reviews.jsonl`
+mit dem Verlauf, eine Zeile je Abfrage. Einzelheiten stehen im
+[README](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/README.md#dateiformat).
+
+Code: `DeckFile` und `ReviewLogEncoder` in
+`Packages/VocabCore/Sources/VocabCore/Model/`.
