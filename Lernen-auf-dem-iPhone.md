@@ -3,16 +3,29 @@ aufgedeckter Antwort ab: Man sieht die Frage, deckt die Antwort auf und bewertet
 selbst. Karten anlegen, bearbeiten oder löschen kann sie nicht, auch keine Lernoptionen
 ändern; das bleibt dem Mac.
 
-Code: [`VocTrain/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/VocTrain), darin [`DeckView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Views/DeckView.swift), [`StudyView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Session/StudyView.swift), [`StudyModel`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Session/StudyModel.swift) und
+Code: [`VocTrain/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/VocTrain), darin [`StartScreen`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Views/StartScreen.swift), [`DeckView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Views/DeckView.swift), [`StudyView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Session/StudyView.swift), [`StudyModel`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Session/StudyModel.swift) und
 [`StudySummaryView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Session/StudySummaryView.swift). Den Stapel liest dasselbe [`VocabularyDocument`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VocabularyDocument.swift) wie auf dem Mac.
 
 ## Einen Stapel öffnen
 
-Die App öffnet mit der Dateiübersicht von iOS. Dort wählt man einen Stapel
-(`.voctrain`), etwa aus iCloud Drive, wo die Mac-App ihn gesichert hat. Die App
-arbeitet direkt mit dieser Datei, ohne Kopie; Abfragen auf dem iPhone landen so im
+Die App startet direkt im Stapel, der zuletzt offen war. Der Pfeil oben links schließt
+ihn und führt zum Startbildschirm.
+
+Der Startbildschirm listet die Stapel, die die App schon geöffnet hat, nach Namen.
+Antippen öffnet einen Stapel. Nach links wischen und **Aus der Liste entfernen** nimmt
+ihn aus der Liste; die Datei bleibt, wo sie ist. Einen Stapel, den die App noch nicht
+kennt, öffnet **+** oben rechts mit der Dateiauswahl von iOS, etwa aus iCloud Drive, wo
+die Mac-App ihn gesichert hat. Danach steht er ebenfalls in der Liste, wie ein Stapel,
+den man in der Dateien-App antippt. Ist die Liste leer, öffnet **Stapel öffnen …** die
+Dateiauswahl. Einen gelöschten Stapel vergisst die App von selbst; einen neuen, leeren
+Stapel legt sie nicht an, das bleibt dem Mac.
+
+Die App arbeitet direkt mit der Datei, ohne Kopie; Abfragen auf dem iPhone landen so im
 selben Stapel wie die auf dem Mac (siehe
 [Mac und iPhone über iCloud Drive](Mac-und-iPhone-über-iCloud-Drive)).
+
+Code: [`KnownDecks`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/App/KnownDecks.swift) merkt sich die Stapel als Lesezeichen, damit der Zugriff auf
+Dateien außerhalb der App einen Neustart übersteht.
 
 ## Die Übersicht
 
@@ -105,4 +118,4 @@ der Übersicht „Die Lernsitzung wurde beendet“. Ließ sich eine Fassung nich
 zusammenführen, steht das dort ebenfalls. „Ausblenden“ entfernt die Meldung (siehe
 [Zusammenführen](Zusammenführen)).
 
-Code: [`DocumentScreen`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Views/DocumentScreen.swift), [`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift) in [`Shared/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared/Document).
+Code: [`OpenDeck`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/OpenDeck.swift), [`DeckFileDocument`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/DeckFileDocument.swift), [`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift) in [`Shared/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared/Document).

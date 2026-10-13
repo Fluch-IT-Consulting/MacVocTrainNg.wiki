@@ -21,7 +21,8 @@ Bauen und Testen im
 - **[`MacVocTrainNg/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg)**: die Mac-App (SwiftUI, macOS 14+). Legt Stapel an, bearbeitet
   Karten, lernt mit getippter Eingabe, importiert und exportiert.
 - **[`VocTrain/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/VocTrain)**: die iPhone-App (iOS 17+). Sie lernt nur, mit aufgedeckter Antwort,
-  und bearbeitet keine Karten.
+  und bearbeitet keine Karten. Stapel öffnet und sichert sie selbst, ohne
+  `DocumentGroup` (siehe [Das Dokument](#das-dokument)).
 - **[`Shared/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared)**: in beide Apps kompiliert. Das Dokument und was es braucht, das
   Zusammenführen über iCloud Drive und der eine String Catalog. Code kommt nur hierher,
   wenn die iPhone-App ihn nutzt und er kein AppKit braucht.
@@ -66,20 +67,29 @@ Unter
 ## Das Dokument
 
 [`VocabularyDocument`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VocabularyDocument.swift)
-ist ein `ReferenceFileDocument` auf dem Main Actor, in beiden Apps dasselbe.
+ist ein `ReferenceFileDocument` auf dem Main Actor, in beiden Apps dasselbe. Auf dem Mac
+öffnet und sichert es die `DocumentGroup` von SwiftUI. Die iPhone-App nutzt keine
+`DocumentGroup`: Mit ihr ließe sich der zuletzt offene Stapel beim Start nicht öffnen, ohne
+dass erst die Dateiauswahl erscheint. Dort liest und sichert ein eigenes UIDocument,
+[`DeckFileDocument`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/DeckFileDocument.swift),
+die Datei, und [`OpenDeck`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/OpenDeck.swift)
+macht aus jedem Lesen ein neues Dokument, wie es die `DocumentGroup` tut.
 
 - **Jede Änderung über seine Methoden**: Sie registrieren die umkehrende Änderung als
   Undo-Aktion. Daran erkennt SwiftUI auch, dass das Dokument ungesicherte Änderungen hat.
   `deck` wird nirgends sonst geändert.
-- **Eigener Undo-Manager**: [`DocumentView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/DocumentView.swift) (auf dem iPhone [`DeckView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Views/DeckView.swift)) setzt ihn aus
-  der Umgebung, Tests setzen ihn selbst. Aufrufer reichen keinen durch.
+- **Eigener Undo-Manager**: [`DocumentView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/DocumentView.swift) setzt ihn über `documentSync` aus
+  der Umgebung; auf dem iPhone reicht [`DeckView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Views/DeckView.swift) dort den des UIDocument herein,
+  das so jede Änderung zählt und selbst sichert. Tests setzen ihn selbst. Aufrufer der
+  Methoden reichen keinen durch.
 - **Zwei Kanäle für Beobachter**: Views beobachten das Dokument mit `@ObservedObject`
   und hören vor jeder Änderung davon. Alle anderen, etwa [`DueCardCounter`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/DueCardCounter.swift) und
   [`SessionViewModel`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/ViewModels/SessionViewModel.swift), hören auf `deckDidChange`, das nach der Änderung sendet. Warum
   das Dokument dafür `ObservableObject` bleibt, steht in
   [ADR 0003](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/docs/adr/0003-dokument-bleibt-observableobject.md).
 - **Sichern im Hintergrund**: `snapshot` liest nicht `deck`, sondern eine Kopie hinter
-  einem Lock, weil NSDocument es auf einem anderen Thread aufrufen kann.
+  einem Lock, weil NSDocument es auf einem anderen Thread aufrufen kann. Das UIDocument
+  der iPhone-App holt die Datei über `fileWrapper()` aus derselben Kopie.
 
 ## Abfragen zurücknehmen
 
@@ -112,11 +122,11 @@ Fortschritt) und `reviews.jsonl` (Verlauf, eine Zeile je Abfrage), siehe
 
 ## Neu lesen und Zusammenführen
 
-NSDocument auf dem Mac und UIDocument auf dem iPhone lesen einen Stapel von selbst neu,
-wenn das andere Gerät die Datei ändert. Das Fenster oder die Szene bekommt dann ein neues
-Dokument.
+NSDocument auf dem Mac und das UIDocument der iPhone-App lesen einen Stapel von selbst
+neu, wenn das andere Gerät die Datei ändert. Das Fenster oder der offene Stapel bekommt
+dann ein neues Dokument.
 
-- **[`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift)** (in [`Shared/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared)) lebt so lange wie das Fenster oder die Szene. Er
+- **[`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift)** (in [`Shared/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared)) lebt so lange wie das Fenster oder der offene Stapel. Er
   führt zusammen, was der Datei fehlt und was iCloud Drive als Fassungen im Konflikt
   aufhebt, über [`VocabularyDocument.merge(_:)`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VocabularyDocument.swift). Wie, steht unter
   [Zusammenführen](Zusammenführen) und
