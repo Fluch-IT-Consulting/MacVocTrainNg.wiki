@@ -27,7 +27,8 @@ auf 90 % fällt:
 | Gemeistert | ab 256 Tagen |
 
 Eine Karte, die lernt oder erneut lernt, ist immer „Unsicher“, egal wie hoch ihre
-Stabilität ist. Erst in der Wiederholungsphase zählt die Stabilität.
+Stabilität ist. Erst in der Wiederholungsphase zählt die Stabilität. Eine ausgesetzte
+Karte behält ihren Reifegrad und zählt mit ihm im Fortschritt.
 
 Den Reifegrad zeigen außer der Statistik die Spalte „Reifegrad“ der Kartenliste, die
 „Details“ einer Karte und der Export mit „Mit Lernstand“. Die Spalte sortiert nach den
@@ -40,14 +41,18 @@ geprüft, im hellen wie im dunklen Erscheinungsbild.
 
 ## Kennzahlen
 
-Oben stehen fünf Kacheln:
+Oben stehen fünf Kacheln, mit ausgesetzten Karten sechs:
 
 - **Karten**: alle Karten des Stapels.
 - **Jetzt fällig**: was die nächste Lernsitzung abfragen kann (siehe
   [Sitzung](Sitzung#welche-karten-eine-lernsitzung-abfragt)).
 - **Neu**: Karten, die noch nie gelernt wurden.
+- **Ausgesetzt**: Karten, die keine Lernsitzung abfragt, bis man sie wieder aufnimmt
+  (siehe [Stapel und Karten](Stapel-und-Karten#karten-aussetzen)); nur, wenn es welche
+  gibt.
 - **Abrufwahrscheinlichkeit**: der Durchschnitt über die Karten in der Wiederholungsphase,
-  jetzt gerade. Ohne solche Karten steht dort „–“.
+  jetzt gerade. Ausgesetzte Karten zählen nicht, denn auf ihre sinkende
+  Abrufwahrscheinlichkeit folgt keine Abfrage. Ohne solche Karten steht dort „–“.
 - **Heute abgefragt**: die Abfragen des heutigen Lerntags, darunter der Anteil „gewusst“.
   Üben zählt nicht mit, es schreibt nichts in den Verlauf.
 
@@ -114,13 +119,13 @@ Karten fällig werden.
 - Gezählt werden Karten in der Wiederholungsphase am Tag ihrer Fälligkeit.
 - Der erste Balken, „Heute (inkl. überfällige)“, enthält dazu alle überfälligen Karten und
   alle, die lernen oder erneut lernen.
-- Neue Karten zählen nicht mit, auch wenn sie fällig sind.
+- Neue Karten zählen nicht mit, auch wenn sie fällig sind, ausgesetzte Karten gar nicht.
 
 Die Vorschau rechnet mit den heutigen Fälligkeiten. Jede Abfrage verschiebt sie, und eine
 Lernsitzung nimmt höchstens so viele Karten, wie die Lernoptionen erlauben.
 
 ## Auf dem iPhone
 
-Die iPhone-App zeigt zu einem Stapel nur die Zahl der Karten, „Jetzt fällig“ und, wenn
-keine Karte fällig ist, die „Nächste Fälligkeit“. Statistik und Reifegrad gibt es dort
-nicht.
+Die iPhone-App zeigt zu einem Stapel nur die Zahl der Karten, „Jetzt fällig“, die
+ausgesetzten Karten, falls es welche gibt, und, wenn keine Karte fällig ist, die „Nächste
+Fälligkeit“. Statistik und Reifegrad gibt es dort nicht.

@@ -31,7 +31,8 @@ Zum Inhalt gehören die Karten mit Frage, Antwort und Hinweis, ihre Reihenfolge 
 Lernoptionen. Jeder Stapel merkt sich, wann sich sein Inhalt zuletzt geändert hat, auf die
 Sekunde genau: beim Anlegen, Importieren, Bearbeiten, Löschen und Zurücksetzen von Karten
 und beim Ändern der Lernoptionen, auch beim Rückgängigmachen solcher Änderungen. Abfragen
-ändern den Inhalt nicht.
+ändern den Inhalt nicht, Aussetzen und Wiederaufnehmen von Karten auch nicht (siehe
+[Ausgesetzte Karten](#ausgesetzte-karten)).
 
 Den Inhalt übernimmt das Zusammenführen als Ganzes aus der Fassung mit der jüngeren
 Änderung, bei Gleichstand aus dem eigenen Stapel. Daraus folgt:
@@ -85,6 +86,21 @@ setzt das Zusammenführen die Fassung fort, deren letzte Abfrage früher war: Es
 Abfragen, die nur die andere hat, der Reihe nach auf ihren Lernstand an. Eine Abfrage, die
 vor der letzten Abfrage dieser Fassung liegt, kommt nur in den Verlauf und erhöht die Zahl
 der Abfragen, ändert den Lernstand aber nicht.
+
+## Ausgesetzte Karten
+
+Ob eine Karte [ausgesetzt](Stapel-und-Karten#karten-aussetzen) ist, gehört nicht zum
+Inhalt: Auch das iPhone setzt Karten aus, und das soll nicht die Änderungen am Inhalt
+verdrängen, die der Mac inzwischen gemacht hat. Stattdessen merkt sich jede Karte, wann
+sie zuletzt ausgesetzt oder wieder aufgenommen wurde, auf die Sekunde genau.
+
+Für eine Karte, die in beiden Fassungen steht, gilt die Fassung, die das zuletzt geändert
+hat. Bei Gleichstand, oder wenn keine der beiden es je geändert hat, gilt die Fassung mit
+dem Inhalt. Eine Karte, die nur eine Fassung hat, kommt oder fällt mit dem Inhalt, wie sie
+ist.
+
+Ältere App-Versionen (bis 0.8.0) kennen das Aussetzen nicht: Sie fragen ausgesetzte Karten
+ab und verlieren das Kennzeichen beim Sichern.
 
 ## Fortschritt
 

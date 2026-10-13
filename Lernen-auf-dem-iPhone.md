@@ -20,8 +20,10 @@ Ein geöffneter Stapel zeigt:
 
 - **Karten**: wie viele Karten der Stapel hat.
 - **Jetzt fällig**: wie viele davon jetzt fällig sind.
+- **Ausgesetzt**: wie viele Karten ausgesetzt sind, nur wenn es welche gibt (siehe
+  [Eine Karte aussetzen](#eine-karte-aussetzen)).
 - **Nächste Fälligkeit**: wann die nächste Karte fällig wird, nur wenn gerade keine
-  fällig ist.
+  fällig ist. Ausgesetzte Karten zählen dabei nicht.
 
 Darunter startet **Lernen (n)** eine Lernsitzung. Ohne fällige Karten, oder wenn sich die
 Datei nicht schreiben lässt, ist der Knopf ausgegraut.
@@ -63,23 +65,32 @@ gewusst, bringt sie nur ein Drittel des Stabilitätsgewinns einer getippten Abfr
 „Nochmal“ zählt voll. Die Abstände wachsen also langsamer als beim Lernen auf dem Mac.
 Warum, steht unter [Planung](Planung#aufgedeckte-abfragen).
 
+## Eine Karte aussetzen
+
+Will man eine Karte vorerst nicht mehr lernen, setzt **Karte aussetzen** im Menü „Mehr“
+(⋯ oben rechts) sie aus, und die nächste Karte kommt. Der Befehl steht im Menü, damit
+ein versehentliches Tippen keine Karte aussetzt. Keine Lernsitzung fragt die Karte mehr
+ab, auch nicht auf dem Mac, bis man sie dort in der Kartenliste wieder aufnimmt (siehe
+[Stapel und Karten](Stapel-und-Karten#karten-aussetzen)); auf dem iPhone geht das nicht.
+Ihr Lernstand bleibt derweil, wie er war.
+
 ## Widerrufen und aufhören
 
 Oben, im Querformat in der Knopfreihe, zeigt die App, wie viele Karten der Sitzung
 erledigt sind.
 
-- **Widerrufen** nimmt die letzte Abfrage zurück, samt Position in der Sitzung. Es
-  reicht nur bis zur ersten Abfrage der laufenden Sitzung.
+- **Widerrufen** nimmt die letzte Abfrage oder das letzte Aussetzen zurück, samt
+  Position in der Sitzung. Es reicht nur bis zum ersten Schritt der laufenden Sitzung.
 - Der Pfeil oben links (**Sitzung beenden**) hört sofort auf, ohne Rückfrage. Die
   bisherigen Abfragen bleiben, nicht abgeschlossene Karten bleiben fällig. Ein
   Abschließen der angefangenen Karten wie auf dem Mac gibt es nicht.
 
 ## Am Ende der Sitzung
 
-„Sitzung abgeschlossen“ zeigt Karten, Abfragen, den Anteil „Gewusst“, Fehler und die
-Zeit. **Weiterlernen (n fällig)** startet eine neue Lernsitzung mit den Karten, die noch
-fällig sind; **Fertig** führt zurück zur Übersicht. Fehler üben lässt sich nur auf dem
-Mac.
+„Sitzung abgeschlossen“ zeigt Karten, Abfragen, den Anteil „Gewusst“, Fehler, die
+ausgesetzten Karten, falls es welche gab, und die Zeit. **Weiterlernen (n fällig)**
+startet eine neue Lernsitzung mit den Karten, die noch fällig sind; **Fertig** führt
+zurück zur Übersicht. Fehler üben lässt sich nur auf dem Mac.
 
 ## Hintergrund und Änderungen vom Mac
 

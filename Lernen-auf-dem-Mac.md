@@ -84,6 +84,18 @@ Das Korrigieren ist ein eigener Schritt für ⌘Z: Gleich danach nimmt ⌘Z die 
 Karte zurück, erst das nächste ⌘Z die Abfrage davor. Auf dem iPhone werden Karten nicht
 bearbeitet.
 
+## Eine Karte aussetzen
+
+Will man eine Karte vorerst nicht mehr lernen, setzt **„Karte aussetzen“** oben im
+Fenster sie aus, und die nächste Karte kommt. Keine Lernsitzung fragt sie mehr ab, bis
+man sie in der Kartenliste oder in den Details wieder aufnimmt (siehe
+[Stapel und Karten](Stapel-und-Karten#karten-aussetzen)). Ihr Lernstand bleibt derweil,
+wie er war.
+
+Unter der Karte steht sie dann als vorige Abfrage, mit „Ausgesetzt“ statt einer
+Bewertung. ⌘Z nimmt das Aussetzen zurück, samt Position in der Sitzung; die Karte ist
+dann wieder dran.
+
 ## Aufhören
 
 Oben im Fenster zeigt ein Balken, wie viele Karten erledigt sind, daneben die Zahl der
@@ -101,11 +113,13 @@ Mehr dazu unter [Sitzung](Sitzung#aufhören).
 ## Am Ende der Sitzung
 
 Sind alle Karten erledigt, zeigt die App „Sitzung abgeschlossen“ mit den Zahlen der
-Sitzung: Karten, Abfragen, der Anteil „Gewusst“, Fehler und die Zeit. Darunter:
+Sitzung: Karten, Abfragen, der Anteil „Gewusst“, Fehler, die ausgesetzten Karten, falls
+es welche gab, und die Zeit. Darunter:
 
 - **Fehler üben (n)**: fragt die Fehler der Sitzung noch einmal ab, ohne den Lernstand
-  zu ändern (siehe [Sitzung](Sitzung#fehler-und-üben)). Oben steht dann „Üben“, am Ende
-  „Übung abgeschlossen“. Auch beim Üben nimmt ⌘Z die letzte Abfrage zurück.
+  zu ändern (siehe [Sitzung](Sitzung#fehler-und-üben)); ausgesetzte Karten nicht. Oben
+  steht dann „Üben“, am Ende „Übung abgeschlossen“. Auch beim Üben nimmt ⌘Z die letzte
+  Abfrage zurück.
 - **Weiterlernen (n fällig)**: startet eine neue Lernsitzung mit den Karten, die noch
   fällig sind, etwa wenn die Sitzung durch „Karten pro Sitzung“ begrenzt war.
 - **Fertig** oder ↩: zurück zur Kartenliste.

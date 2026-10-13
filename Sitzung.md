@@ -12,8 +12,10 @@ Code: [`StudySession`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob
 ## Welche Karten eine Lernsitzung abfragt
 
 Fällig ist jede neue Karte, jede Karte, die lernt oder erneut lernt, und jede Karte, deren
-Abstand abgelaufen ist. Davon nimmt die Sitzung höchstens so viele, wie die Lernoptionen
-erlauben (Standard 100 Karten, neue Karten unbegrenzt), in dieser Rangfolge:
+Abstand abgelaufen ist, außer den
+[ausgesetzten Karten](Stapel-und-Karten#karten-aussetzen). Davon nimmt die Sitzung
+höchstens so viele, wie die Lernoptionen erlauben (Standard 100 Karten, neue Karten
+unbegrenzt), in dieser Rangfolge:
 
 1. Karten, die lernen oder erneut lernen.
 2. Karten in der Wiederholungsphase, die mit der niedrigsten Abrufwahrscheinlichkeit
@@ -24,6 +26,9 @@ erlauben (Standard 100 Karten, neue Karten unbegrenzt), in dieser Rangfolge:
 Neue Karten füllen also nur den Rest einer Sitzung. So können sie fällige Wiederholungen
 nicht verdrängen, deren Abrufwahrscheinlichkeit jeden Tag weiter sinkt. Innerhalb
 derselben Stufe entscheidet der Zufall.
+
+Wird eine Karte während der Sitzung ausgesetzt, in der Sitzung selbst oder auf dem
+anderen Gerät, verlässt sie die Sitzung; ebenso eine gelöschte Karte.
 
 ## In welcher Reihenfolge
 
@@ -65,7 +70,7 @@ Ein Fehler ist eine Karte, die in der Sitzung mindestens einmal „Nochmal“ be
 der Sitzung lassen sich die Fehler üben: Die Karten kommen gemischt, mit derselben
 Rotation wie oben. Eine Karte, die beim Üben wieder „Nochmal“ bekommt, braucht so viele
 „Gut“ wie in der Lernsitzung; die übrigen Karten sind nach einem gewussten Durchgang
-fertig.
+fertig. Ausgesetzte Fehler übt man nicht mit.
 
 Üben ändert den Lernstand nicht. FSRS hätte von einer zweiten Abfrage am selben Tag
 ohnehin kaum etwas, und der Plan bleibt so unabhängig davon, wie oft jemand übt.

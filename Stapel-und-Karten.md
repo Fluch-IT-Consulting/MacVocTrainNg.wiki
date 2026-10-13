@@ -1,6 +1,7 @@
 Ein Stapel ist eine Datei mit Karten, ihren Lernoptionen und ihrem Fortschritt. Angelegt
-und bearbeitet wird er nur in der Mac-App; die iPhone-App lernt mit ihm, ändert aber
-keine Karten. Jede Änderung am Stapel lässt sich mit ⌘Z widerrufen.
+und bearbeitet wird er nur in der Mac-App; die iPhone-App lernt mit ihm und kann Karten
+aussetzen, ändert sie aber sonst nicht. Jede Änderung am Stapel lässt sich mit ⌘Z
+widerrufen.
 
 Code: [`VocabularyDocument`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VocabularyDocument.swift) in [`Shared/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared/Document), die Ansichten in
 [`MacVocTrainNg/Views/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg/Views), [`CardText`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/CardText.swift), [`Deck`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/Deck.swift) und [`DeckChange`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/DeckChange.swift) in
@@ -20,8 +21,8 @@ Symbolleiste oder im Menü Lernen mit ⌘1 (Karten) und ⌘2 (Statistik).
 
 Die Kartenliste ist eine Tabelle mit den Spalten Frage, Antwort, Hinweis, Reifegrad und
 Fällig. Ein Klick auf einen Spaltenkopf sortiert nach dieser Spalte; neue Karten stehen
-beim Sortieren nach „Fällig“ vorn. Die Statusleiste darunter zählt die Karten und wie
-viele davon fällig sind.
+beim Sortieren nach „Fällig“ vorn, ausgesetzte hinten. Die Statusleiste darunter zählt die
+Karten, wie viele davon fällig sind und, falls es welche gibt, wie viele ausgesetzt sind.
 
 <p align="center"><img src="images/mac-kartenliste.png" alt="Kartenliste eines Stapels auf dem Mac"></p>
 
@@ -54,7 +55,8 @@ Code: [`AddCardForm`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/
   ausgewählten Karte ein: Frage, Antwort und Hinweis, den Lernstand (Reifegrad, Phase,
   Fällig, Stabilität, Schwierigkeit, Abrufwahrscheinlichkeit, Abfragen, Vergessen,
   Letzte Abfrage) und die letzten 50 Einträge des Verlaufs. Bei mehreren ausgewählten
-  Karten bietet die Spalte nur „Lernstand zurücksetzen“ und „Löschen“.
+  Karten bietet die Spalte nur „Aussetzen“ oder „Wieder aufnehmen“, „Lernstand
+  zurücksetzen“ und „Löschen“.
 - **Bearbeiten**: „Bearbeiten …“ im Kontextmenü, in den Details oder ein Doppelklick auf
   eine Karte öffnet „Karte bearbeiten“. Der Stapel ändert sich erst mit „Sichern“;
   „Abbrechen“ verwirft die Änderung. ⌘Z im Fenster nimmt dort nur das Tippen zurück.
@@ -70,6 +72,31 @@ Bearbeitens.
 <p align="center"><img src="images/mac-karte-bearbeiten.png" alt="Blatt „Karte bearbeiten“ mit dem Hinweis „Bereits im Stapel“"></p>
 
 Code: [`CardInspector`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/CardInspector.swift), [`CardEditSheet`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/CardEditSheet.swift).
+
+## Karten aussetzen
+
+Eine Karte, die man vorerst nicht lernen will, lässt sich aussetzen, statt sie zu löschen.
+Eine ausgesetzte Karte ist nie fällig: Keine Lernsitzung fragt sie ab, auf dem Mac nicht
+und auf dem iPhone nicht, und sie zählt weder bei „Jetzt fällig“ noch in den kommenden
+Abfragen. Ihr Lernstand und ihr Verlauf bleiben, wie sie waren. Nimmt man sie wieder auf,
+gilt ihr Lernstand wie vorher; ist ihr Abstand derweil abgelaufen, ist sie gleich fällig.
+
+- **Aussetzen**: „Aussetzen“ im Kontextmenü oder in den Details, für eine oder mehrere
+  ausgewählte Karten. Während einer Lernsitzung setzt „Karte aussetzen“ die abgefragte
+  Karte aus, auf dem Mac (siehe
+  [Lernen auf dem Mac](Lernen-auf-dem-Mac#eine-karte-aussetzen)) wie auf dem iPhone
+  (siehe [Lernen auf dem iPhone](Lernen-auf-dem-iPhone#eine-karte-aussetzen)).
+- **Wieder aufnehmen**: „Wieder aufnehmen“ an denselben Stellen, nur auf dem Mac. Sind
+  unter den ausgewählten Karten ausgesetzte und andere, stehen beide Befehle da.
+- **Anzeige**: In der Spalte „Fällig“ steht „Ausgesetzt“, die Details sagen „Ausgesetzt:
+  Keine Lernsitzung fragt diese Karte ab.“, und die Statusleiste zählt die ausgesetzten
+  Karten.
+
+⌘Z nimmt das Aussetzen und das Wiederaufnehmen zurück. Den Inhalt des Stapels ändert
+beides nicht; wie es beim Zusammenführen zählt, steht unter
+[Zusammenführen](Zusammenführen#ausgesetzte-karten).
+
+Code: [`SuspensionButtons`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/CardListView.swift) in [`CardListView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/CardListView.swift), [`DeckChange.settingSuspended(_:of:in:at:)`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/DeckChange.swift).
 
 ## Lernstand zurücksetzen
 
