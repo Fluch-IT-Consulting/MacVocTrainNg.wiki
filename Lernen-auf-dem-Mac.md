@@ -3,7 +3,8 @@ Antwort, und die App prüft sie und schlägt eine Bewertung vor. Die Sitzung üb
 dabei das ganze Fenster des Stapels. Alles geht mit der Tastatur.
 
 Code: [`SessionView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/Session/SessionView.swift) und [`SessionSummaryView`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/Session/SessionSummaryView.swift) in [`MacVocTrainNg/Views/Session/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg/Views/Session),
-[`SessionViewModel`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/ViewModels/SessionViewModel.swift) in [`MacVocTrainNg/ViewModels/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg/ViewModels).
+[`SessionViewModel`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/ViewModels/SessionViewModel.swift) in [`MacVocTrainNg/ViewModels/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg/ViewModels),
+[`CardEditSheet`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Views/CardEditSheet.swift).
 
 ## Eine Lernsitzung starten
 
@@ -63,6 +64,25 @@ Unter der Karte steht die vorige Abfrage: Frage, Antwort und Bewertung. **⌘Z**
 zurück, samt Position in der Sitzung; die Karte kommt dann noch einmal. Mehrmals ⌘Z geht
 weiter zurück. Bewertet man gleich, ergibt sich derselbe Abstand (siehe
 [Planung](Planung#streuung)).
+
+## Eine Karte korrigieren
+
+Fällt bei der Abfrage ein Fehler auf der Karte auf, öffnet **„Karte bearbeiten …“** oben
+im Fenster oder **⌘E** dasselbe Blatt wie in der Kartenliste (siehe
+[Stapel und Karten](Stapel-und-Karten#karten-ansehen-und-bearbeiten)), für die gerade
+abgefragte Karte. Nach „Sichern“ oder „Abbrechen“ geht die Sitzung weiter.
+
+- **Solange die Frage gestellt ist**, zeigt das Blatt nur Frage und Hinweis. Die Antwort
+  bleibt verborgen und unverändert; auch der Hinweis auf eine Karte mit derselben Frage
+  nennt deren Antwort nicht. Was schon im Feld „Eingabe“ steht, bleibt stehen.
+- **Steht die Antwort schon da**, lässt sich auch sie ändern. Nach dem Sichern prüft die
+  App die Eingabe gegen die korrigierte Karte, und die vorgeschlagene Bewertung passt
+  sich an: War nur die Antwort der Karte falsch, wird aus „Nochmal“ etwa „Gut“. Bewertet
+  wird danach wie sonst, auch mit „Automatisch weiter“.
+
+Das Korrigieren ist ein eigener Schritt für ⌘Z: Gleich danach nimmt ⌘Z die Änderung der
+Karte zurück, erst das nächste ⌘Z die Abfrage davor. Auf dem iPhone werden Karten nicht
+bearbeitet.
 
 ## Aufhören
 

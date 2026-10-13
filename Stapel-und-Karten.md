@@ -58,7 +58,9 @@ Code: [`AddCardForm`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/
 - **Bearbeiten**: „Bearbeiten …“ im Kontextmenü, in den Details oder ein Doppelklick auf
   eine Karte öffnet „Karte bearbeiten“. Der Stapel ändert sich erst mit „Sichern“;
   „Abbrechen“ verwirft die Änderung. ⌘Z im Fenster nimmt dort nur das Tippen zurück.
-  Der Lernstand der Karte bleibt beim Bearbeiten erhalten.
+  Der Lernstand der Karte bleibt beim Bearbeiten erhalten. Auch während einer
+  Lernsitzung lässt sich die abgefragte Karte bearbeiten (siehe
+  [Lernen auf dem Mac](Lernen-auf-dem-Mac#eine-karte-korrigieren)).
 - **Löschen**: „Löschen“ im Kontextmenü, in den Details oder die Rückschritttaste
   löscht die ausgewählten Karten, ohne Rückfrage. ⌘Z holt sie zurück.
 
