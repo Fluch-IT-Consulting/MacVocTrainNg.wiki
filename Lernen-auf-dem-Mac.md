@@ -86,11 +86,14 @@ bearbeitet.
 
 ## Eine Karte aussetzen
 
-Will man eine Karte vorerst nicht mehr lernen, setzt **„Karte aussetzen“** oben im
-Fenster sie aus, und die nächste Karte kommt. Keine Lernsitzung fragt sie mehr ab, bis
-man sie in der Kartenliste oder in den Details wieder aufnimmt (siehe
-[Stapel und Karten](Stapel-und-Karten#karten-aussetzen)). Ihr Lernstand bleibt derweil,
-wie er war.
+Will man eine Karte vorerst nicht mehr lernen, setzt **„Karte aussetzen“** sie aus, und
+die nächste Karte kommt. Der Befehl steht oben im Fenster im Menü hinter dem Pfeil von
+„Karte bearbeiten …“; ein Klick auf den Knopf selbst bearbeitet die Karte. Keine
+Lernsitzung fragt sie mehr ab, bis man sie in der Kartenliste oder in den Details wieder
+aufnimmt (siehe [Stapel und Karten](Stapel-und-Karten#karten-aussetzen)). Ihr Lernstand
+bleibt derweil, wie er war.
+
+<p align="center"><img src="images/mac-lernen-menue.png" alt="Geöffnetes Menü am Pfeil von „Karte bearbeiten …“ mit „Karte aussetzen“"></p>
 
 Unter der Karte steht sie dann als vorige Abfrage, mit „Ausgesetzt“ statt einer
 Bewertung. ⌘Z nimmt das Aussetzen zurück, samt Position in der Sitzung; die Karte ist

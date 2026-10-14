@@ -81,9 +81,10 @@ Warum, steht unter [Planung](Planung#aufgedeckte-abfragen).
 ## Eine Karte aussetzen
 
 Will man eine Karte vorerst nicht mehr lernen, setzt **Karte aussetzen** im Menü „Mehr“
-(⋯ oben rechts) sie aus, und die nächste Karte kommt. Der Befehl steht im Menü, damit
-ein versehentliches Tippen keine Karte aussetzt. Keine Lernsitzung fragt die Karte mehr
-ab, auch nicht auf dem Mac, bis man sie dort in der Kartenliste wieder aufnimmt (siehe
+(⋯ oben rechts, nach „Widerrufen“) sie aus, und die nächste Karte kommt. Der Befehl
+steht im Menü, damit ein versehentliches Tippen keine Karte aussetzt. Keine Lernsitzung
+fragt die Karte mehr ab, auch nicht auf dem Mac, bis man sie dort in der Kartenliste
+wieder aufnimmt (siehe
 [Stapel und Karten](Stapel-und-Karten#karten-aussetzen)); auf dem iPhone geht das nicht.
 Ihr Lernstand bleibt derweil, wie er war.
 
@@ -92,11 +93,15 @@ Ihr Lernstand bleibt derweil, wie er war.
 Oben, im Querformat in der Knopfreihe, zeigt die App, wie viele Karten der Sitzung
 erledigt sind.
 
-- **Widerrufen** nimmt die letzte Abfrage oder das letzte Aussetzen zurück, samt
-  Position in der Sitzung. Es reicht nur bis zum ersten Schritt der laufenden Sitzung.
+- **Widerrufen**, der erste Eintrag im Menü „Mehr“ (⋯ oben rechts), nimmt die letzte
+  Abfrage oder das letzte Aussetzen zurück, samt Position in der Sitzung. Es reicht nur
+  bis zum ersten Schritt der laufenden Sitzung. Am Ende der Sitzung steht das Menü noch
+  da, nur mit „Widerrufen“.
 - Der Pfeil oben links (**Sitzung beenden**) hört sofort auf, ohne Rückfrage. Die
   bisherigen Abfragen bleiben, nicht abgeschlossene Karten bleiben fällig. Ein
   Abschließen der angefangenen Karten wie auf dem Mac gibt es nicht.
+
+<p align="center"><img src="images/iphone-menue.png" alt="Geöffnetes Menü „Mehr“ mit „Widerrufen“ und „Karte aussetzen“" width="260"></p>
 
 ## Am Ende der Sitzung
 
