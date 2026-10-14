@@ -128,13 +128,14 @@ Fortschritt) und `reviews.jsonl` (Verlauf, eine Zeile je Abfrage), siehe
 NSDocument auf dem Mac und das UIDocument der iPhone-App lesen einen Stapel von selbst
 neu, wenn das andere Gerät die Datei ändert. Auf dem Mac bekommt das Fenster dann ein
 neues Dokument, und eine Lernsitzung endet. Auf dem iPhone behält der offene Stapel sein
-Dokument: `OpenDeck` führt das gelesene Deck hinein, sobald die Datei wieder bearbeitbar
-ist, und leert danach den Undo-Stapel, damit „Widerrufen“ nicht hinter den Abgleich
-zurückgreift. Eine Lernsitzung läuft weiter.
+Dokument: `OpenDeck` reicht das gelesene Deck an den `VersionMerger` weiter, der es
+hineinführt, sobald die Datei wieder bearbeitbar ist. Danach leert `OpenDeck` den
+Undo-Stapel, damit „Widerrufen“ nicht hinter den Abgleich zurückgreift. Eine Lernsitzung
+läuft weiter.
 
 - **[`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift)** (in [`Shared/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared)) lebt so lange wie das Fenster oder der offene Stapel. Er
-  führt zusammen, was der Datei fehlt und was iCloud Drive als Fassungen im Konflikt
-  aufhebt, über [`VocabularyDocument.merge(_:)`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VocabularyDocument.swift). Wie, steht unter
+  führt zusammen, was die App beim Neulesen bekommt, und was iCloud Drive als Fassungen
+  im Konflikt aufhebt, in beiden Apps an dieser einen Stelle, über [`VocabularyDocument.merge(_:)`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VocabularyDocument.swift). Wie, steht unter
   [Zusammenführen](Zusammenführen) und
   [Mac und iPhone über iCloud Drive](Mac-und-iPhone-über-iCloud-Drive). Zwei Aufgaben
   gibt er ab: [`SaveScheduler`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/SaveScheduler.swift) sichert ein paar
