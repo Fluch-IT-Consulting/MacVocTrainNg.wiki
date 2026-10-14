@@ -67,13 +67,16 @@ Unter
 ## Das Dokument
 
 [`VocabularyDocument`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VocabularyDocument.swift)
-ist ein `ReferenceFileDocument` auf dem Main Actor, in beiden Apps dasselbe. Auf dem Mac
-öffnet und sichert es die `DocumentGroup` von SwiftUI. Die iPhone-App nutzt keine
+ist eine Klasse auf dem Main Actor, in beiden Apps dieselbe. Nur die Mac-App macht sie zum
+`ReferenceFileDocument`, das die `DocumentGroup` von SwiftUI öffnet und sichert; diese
+Erweiterung und die Methoden, die Karten und Lernoptionen bearbeiten, liegen in
+[`MacVocTrainNg/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg/Document). Die iPhone-App nutzt keine
 `DocumentGroup`: Mit ihr ließe sich der zuletzt offene Stapel beim Start nicht öffnen, ohne
 dass erst die Dateiauswahl erscheint. Dort liest und sichert ein eigenes UIDocument,
 [`DeckFileDocument`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/DeckFileDocument.swift),
 die Datei, und [`OpenDeck`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/OpenDeck.swift)
-macht aus jedem Lesen ein neues Dokument, wie es die `DocumentGroup` tut.
+behält das Dokument, solange der Stapel offen ist (siehe
+[Neu lesen und Zusammenführen](#neu-lesen-und-zusammenführen)).
 
 - **Jede Änderung über seine Methoden**: Sie registrieren die umkehrende Änderung als
   Undo-Aktion. Daran erkennt SwiftUI auch, dass das Dokument ungesicherte Änderungen hat.
@@ -87,8 +90,8 @@ macht aus jedem Lesen ein neues Dokument, wie es die `DocumentGroup` tut.
   [`SessionViewModel`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/ViewModels/SessionViewModel.swift), hören auf `deckDidChange`, das nach der Änderung sendet. Warum
   das Dokument dafür `ObservableObject` bleibt, steht in
   [ADR 0003](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/docs/adr/0003-dokument-bleibt-observableobject.md).
-- **Sichern im Hintergrund**: `snapshot` liest nicht `deck`, sondern eine Kopie hinter
-  einem Lock, weil NSDocument es auf einem anderen Thread aufrufen kann. Das UIDocument
+- **Sichern im Hintergrund**: `snapshot` liest nicht `deck`, sondern `deckToSave`, eine
+  Kopie hinter einem Lock, weil NSDocument es auf einem anderen Thread aufrufen kann. Das UIDocument
   der iPhone-App holt die Datei über `fileWrapper()` aus derselben Kopie.
 
 ## Abfragen zurücknehmen
@@ -123,14 +126,21 @@ Fortschritt) und `reviews.jsonl` (Verlauf, eine Zeile je Abfrage), siehe
 ## Neu lesen und Zusammenführen
 
 NSDocument auf dem Mac und das UIDocument der iPhone-App lesen einen Stapel von selbst
-neu, wenn das andere Gerät die Datei ändert. Das Fenster oder der offene Stapel bekommt
-dann ein neues Dokument.
+neu, wenn das andere Gerät die Datei ändert. Auf dem Mac bekommt das Fenster dann ein
+neues Dokument, und eine Lernsitzung endet. Auf dem iPhone behält der offene Stapel sein
+Dokument: `OpenDeck` führt das gelesene Deck hinein, sobald die Datei wieder bearbeitbar
+ist, und leert danach den Undo-Stapel, damit „Widerrufen“ nicht hinter den Abgleich
+zurückgreift. Eine Lernsitzung läuft weiter.
 
 - **[`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift)** (in [`Shared/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared)) lebt so lange wie das Fenster oder der offene Stapel. Er
   führt zusammen, was der Datei fehlt und was iCloud Drive als Fassungen im Konflikt
   aufhebt, über [`VocabularyDocument.merge(_:)`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VocabularyDocument.swift). Wie, steht unter
   [Zusammenführen](Zusammenführen) und
-  [Mac und iPhone über iCloud Drive](Mac-und-iPhone-über-iCloud-Drive).
+  [Mac und iPhone über iCloud Drive](Mac-und-iPhone-über-iCloud-Drive). Zwei Aufgaben
+  gibt er ab: [`SaveScheduler`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/SaveScheduler.swift) sichert ein paar
+  Sekunden nach jeder Änderung, [`FileWatch`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/FileWatch.swift)
+  beobachtet die Datei und meldet, wenn sie sich ändert. Wie gesichert wird, gibt jede App
+  vor: der Mac über das NSDocument, das iPhone über sein `DeckFileDocument`.
 - **File Presenter fragen das Dokument nicht synchron**: Schreibt gerade ein anderer
   Prozess, würden beide aufeinander warten. Die Rückrufe reichen Ereignisse nur an den
   Main Actor weiter.

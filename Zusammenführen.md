@@ -7,17 +7,20 @@ Drive](Mac-und-iPhone-über-iCloud-Drive).
 Code: [`DeckChange.merging(_:into:calendar:)`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/DeckMerge.swift) in
 [`Packages/VocabCore/Sources/VocabCore/Model/DeckMerge.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Model/DeckMerge.swift), das Nachrechnen in
 [`Scheduler.replaying(_:of:)`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Scheduling/Scheduler.swift) und [`Scheduler.replayingMemory(of:)`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Packages/VocabCore/Sources/VocabCore/Scheduling/Scheduler.swift); ausgelöst von
-[`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift) in [`Shared/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared/Document).
+[`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift) in [`Shared/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared/Document) und auf dem iPhone von
+[`OpenDeck`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/OpenDeck.swift).
 
 ## Wann
 
 Der `VersionMerger` lebt so lange wie das Fenster auf dem Mac oder der Stapel auf dem
 iPhone. Er führt zusammen:
 
-- **den Stand vor dem Neulesen**, wenn die Datei etwas enthält, das ihm fehlt. Liest die
-  App die Datei neu, weil ein anderes Gerät sie geändert hat, wären nicht gesicherte
-  Änderungen sonst verloren. Enthält die Datei nichts Neues, etwa nach dem Zurücksetzen
-  auf eine ältere Version, bleibt sie, wie sie ist.
+- **den Stand vor dem Neulesen**, auf dem Mac, wenn die Datei etwas enthält, das ihm
+  fehlt. Liest die App die Datei neu, weil ein anderes Gerät sie geändert hat, wären nicht
+  gesicherte Änderungen sonst verloren. Enthält die Datei nichts Neues, etwa nach dem
+  Zurücksetzen auf eine ältere Version, bleibt sie, wie sie ist. Auf dem iPhone behält der
+  offene Stapel sein Dokument: `OpenDeck` führt das neu gelesene Deck hinein, sobald die
+  Datei wieder bearbeitbar ist, und eine Lernsitzung läuft weiter.
 - **die Fassungen, die iCloud Drive im Konflikt mit der Datei hält.** Erst wenn das
   Ergebnis gesichert ist, markiert er sie als gelöst.
 

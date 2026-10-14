@@ -4,9 +4,9 @@ am Mac tippen, unterwegs auf dem iPhone aufdecken. Eine eigene Synchronisation h
 MacVocTrain nicht; iCloud Drive trägt die Datei hinüber, und die Apps führen zusammen, was
 dabei auseinanderläuft.
 
-Code: [`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift) und [`FileVersionStore`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/FileVersionStore.swift) in [`Shared/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared/Document), dazu
-[`FileVersionStore+NSDocument.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Document/FileVersionStore+NSDocument.swift) in [`MacVocTrainNg/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg/Document) und
-[`FileVersionStore+UIDocument.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/FileVersionStore+UIDocument.swift) in [`VocTrain/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/VocTrain/Document). Wie zwei Fassungen zu einer
+Code: [`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift), [`SaveScheduler`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/SaveScheduler.swift), [`FileWatch`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/FileWatch.swift) und [`FileVersionStore`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/FileVersionStore.swift) in [`Shared/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared/Document), dazu
+[`FileVersionStore+NSDocument.swift`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/MacVocTrainNg/Document/FileVersionStore+NSDocument.swift) in [`MacVocTrainNg/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/MacVocTrainNg/Document) sowie
+[`OpenDeck`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/OpenDeck.swift) und [`DeckFileDocument`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/DeckFileDocument.swift) in [`VocTrain/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/VocTrain/Document). Wie zwei Fassungen zu einer
 werden, beschreibt [Zusammenführen](Zusammenführen).
 
 ## Einrichten
@@ -28,7 +28,7 @@ beide Arten stehen im Verlauf, und aufgedeckte Abfragen zählen gedämpft (siehe
   nach einer Abfrage. So kommen die Abfragen bald beim anderen Gerät an, und Konflikte
   werden selten. iCloud Drive braucht für eine Fassung ohnehin rund eine Minute.
 - **Neu lesen**: Ändert das andere Gerät die Datei, liest die App sie neu. Das Fenster auf
-  dem Mac oder der Stapel auf dem iPhone zeigt dann den neuen Stand.
+  dem Mac zeigt dann den neuen Stand; auf dem iPhone kommt er in den offenen Stapel.
 - **Nichts verlieren**: Hatte der alte Stand etwas, das der Datei fehlt, etwa Abfragen,
   die noch nicht gesichert waren, führt die App es in den neuen Stand zusammen.
 - **Konflikte lösen**: Hat iCloud Drive zwei Fassungen behalten, weil beide Geräte
@@ -41,14 +41,16 @@ beide Arten stehen im Verlauf, und aufgedeckte Abfragen zählen gedämpft (siehe
 
 ## Während einer Lernsitzung
 
-Liest die App die Datei während einer Lernsitzung neu, endet die Sitzung. Die App sagt es
-unter der Überschrift „Die Lernsitzung wurde beendet“: „Der Stapel wurde auf einem anderen
-Gerät geändert und neu geöffnet. Die Abfragen der Sitzung bleiben erhalten.“ Auf dem Mac
-kommt das als Meldung im Fenster, auf dem iPhone steht es oben in der Übersicht des
-Stapels, bis man es ausblendet oder eine neue Sitzung beginnt.
+Auf dem iPhone läuft eine Lernsitzung weiter, wenn der Mac den Stapel ändert. Was der Mac
+geschrieben hat, kommt in den offenen Stapel: seine Abfragen sind da, und eine Karte, die
+der Mac gelöscht oder ausgesetzt hat, kommt in der Sitzung nicht mehr. „Widerrufen“ nimmt
+danach nur Schritte zurück, die nach dem Abgleich kamen.
 
-Verloren ist also nur die Sitzung, nicht ihre Abfragen. Was noch fällig ist, fragt die
-nächste Lernsitzung ab; lernende Karten kommen dort zuerst (siehe
+Auf dem Mac endet die Sitzung, wenn die App die Datei neu liest. Die App sagt es in einer
+Meldung im Fenster unter der Überschrift „Die Lernsitzung wurde beendet“: „Der Stapel wurde
+auf einem anderen Gerät geändert und neu geöffnet. Die Abfragen der Sitzung bleiben
+erhalten.“ Verloren ist also nur die Sitzung, nicht ihre Abfragen. Was noch fällig ist,
+fragt die nächste Lernsitzung ab; lernende Karten kommen dort zuerst (siehe
 [Sitzung](Sitzung#aufhören)).
 
 ## Zusammenführen rückgängig machen
@@ -62,7 +64,7 @@ hinein: Das Zurücksetzen bleibt.
 
 - **Abwechselnd lernen**: Die Apps sind für den Wechsel gebaut, nicht für gleichzeitiges
   Lernen an beiden Geräten. Wer doch gleichzeitig lernt, verliert keine Abfrage, aber
-  Sitzungen enden, sobald die Fassung des anderen Geräts ankommt.
+  eine Sitzung auf dem Mac endet, sobald die Fassung des iPhones ankommt.
 - **Karten an einem Mac bearbeiten**: Karten und Lernoptionen kommen beim Zusammenführen
   als Ganzes aus der Fassung, deren Inhalt zuletzt geändert wurde (siehe
   [Zusammenführen](Zusammenführen#inhalt)). Bearbeitet man denselben Stapel an zwei Macs,

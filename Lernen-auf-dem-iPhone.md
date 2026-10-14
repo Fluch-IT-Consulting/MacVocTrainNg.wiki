@@ -117,10 +117,12 @@ Datei los, damit sie andere Programme nicht aufhält, die gerade auf sie zugreif
 Kommt sie zurück, hört sie wieder auf Änderungen und führt die Fassungen zusammen, die
 inzwischen gekommen sind.
 
-Ändert der Mac den Stapel, liest das iPhone ihn neu, und eine laufende Sitzung endet.
-Abfragen der Sitzung, die der neuen Datei fehlen, führt die App zusammen und meldet in
-der Übersicht „Die Lernsitzung wurde beendet“. Ließ sich eine Fassung nicht
-zusammenführen, steht das dort ebenfalls. „Ausblenden“ entfernt die Meldung (siehe
+Ändert der Mac den Stapel, liest das iPhone ihn neu und führt ihn in den offenen Stapel
+zusammen; eine laufende Sitzung geht weiter. Die Abfragen vom Mac sind dann da, und eine
+Karte, die der Mac gelöscht oder ausgesetzt hat, kommt nicht mehr. Abfragen vom iPhone,
+die der Datei noch fehlen, bleiben und kommen beim nächsten Sichern hinein. „Widerrufen“
+nimmt danach nur zurück, was nach dem Abgleich kam. Ließ sich eine Fassung nicht
+zusammenführen, steht das oben in der Übersicht; „Ausblenden“ entfernt die Meldung (siehe
 [Zusammenführen](Zusammenführen)).
 
 Code: [`OpenDeck`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/OpenDeck.swift), [`DeckFileDocument`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/VocTrain/Document/DeckFileDocument.swift), [`VersionMerger`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/Shared/Document/VersionMerger.swift) in [`Shared/Document/`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/Shared/Document).
