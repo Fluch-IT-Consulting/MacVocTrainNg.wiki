@@ -1,6 +1,6 @@
 Dieses Wiki erklärt, wie man mit MacVocTrain lernt und wie die App entscheidet, wann
 eine Karte wiederkommt. Die Begriffe sind die aus dem Glossar in
-[`CONTEXT.md`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/CONTEXT.md); Begründungen für Entscheidungen stehen in den
+[`GLOSSARY.md`](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/GLOSSARY.md); Begründungen für Entscheidungen stehen in den
 [ADRs](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/tree/main/docs/adr). Installation, Bauen und Dateiformat beschreibt das
 [README](https://github.com/Fluch-IT-Consulting/MacVocTrainNg/blob/main/README.md).
 
